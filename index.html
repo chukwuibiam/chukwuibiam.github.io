@@ -902,6 +902,24 @@
     .try details { margin-top: 18px; }
     .try summary { min-height: 44px; display: list-item; padding: 10px 0; font-weight: 600; cursor: pointer; }
     .try-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 860px) { .even { grid-template-columns: minmax(0, 1fr); } }
+    .control { font-size: 15.5px; color: var(--soft); }
+    .control b { color: var(--ink); }
+    .tie-title { font-weight: 600; margin: 20px 0 8px; }
+    .tie { display: flex; gap: 4px; margin-bottom: 16px; }
+    .tie div { padding: 12px 10px; border-radius: var(--radius-sm); background: var(--bar); color: var(--bg); font-size: 14px; line-height: 1.3; flex-basis: 0 !important; }
+    .tie b { display: block; font: 700 17px/1.2 "Space Grotesk", sans-serif; }
+    .tie .t2 { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line-strong); min-width: 78px; }
+    .tie .t3 { background: var(--mint); color: var(--mint-ink); }
+    .scen { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+    .scen .btn { min-height: 44px; }
+    .scen [aria-pressed=true] { border-color: var(--line-strong); background: var(--mint); color: var(--mint-ink); }
+    .secbar { position: sticky; top: 0; z-index: 20; padding: 0 max(5vw, 20px); background: var(--bg); border-bottom: 1px solid var(--line); }
+    .secbar .in { display: flex; gap: clamp(14px, 4vw, 32px); overflow-x: auto; }
+    .secbar a { flex: none; padding: 12px 0 9px; min-height: 46px; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 600; color: var(--soft); text-decoration: none; }
+    .secbar [aria-current] { color: var(--ink); border-color: var(--ink); }
+    html { scroll-padding-top: 62px; }
     .btn:disabled { opacity: 0.4; cursor: default; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     [hidden] { display: none !important; }
@@ -1021,6 +1039,8 @@
   <!-- ======================================================================
        MAIN CONTENT: THREE SIMULATED EXAMPLES
        ====================================================================== -->
+  <nav class="secbar" aria-label="Sections"><div class="in" id="secbar"><a href="#post-award">Post-award</a><a href="#financial">Financial</a><a href="#analysis">Analysis</a><a href="#about">About</a></div></nav>
+
   <main>
 
     <!-- SECTION 1: POST-AWARD ACCOUNTING -->
@@ -1029,85 +1049,41 @@
         <span class="section-kicker">01 &middot; Post-award accounting</span>
         <h2>Did we get paid for the work we did?</h2>
 
-        <div class="ex">
+        <div class="ex even">
           <div>
             <p>When a sponsor funds a clinical trial, the money does not arrive all at once. The site does the work, bills for it, then collects. Post-award accounting follows the money through those three stages after the agreement is signed.</p>
-            <h3>How I work through it</h3>
-            <ol class="steps">
-              <li><b>Start with the contract.</b> It says what the sponsor pays for, and how much.</li>
-              <li><b>Count what was earned.</b> Only completed work counts.</li>
-              <li><b>Compare with invoices.</b> Work that was never billed needs a new invoice.</li>
-              <li><b>Compare invoices with payments.</b> Find out why it is unpaid. Work that was held needs proof, not another invoice.</li>
-            </ol>
-
+            <p>Work that was never billed and an invoice that was never fully paid look alike from a distance. They need different fixes, so I keep them apart.</p>
             <div class="tools-block">
               <span class="tools-label">Systems I use</span>
-              <div class="pill-row">
-                <span class="pill">OnCore CTMS</span>
-                <span class="pill">PeopleSoft</span>
-                <span class="pill">Greenphire</span>
-                <span class="pill">PayTrac</span>
-              </div>
+              <div class="pill-row"><span class="pill">OnCore CTMS</span><span class="pill">PeopleSoft</span><span class="pill">Greenphire</span><span class="pill">PayTrac</span></div>
             </div>
           </div>
-
-          <div class="work-card">
-            <div class="work-card-title">
-              <span>Example: one small trial</span>
-              <span class="anon-tag">Simulated</span>
-            </div>
-
-            <div class="bar-row">
-              <div class="bar-meta">
-                <span>Earned: $2,000 start-up fee + 12 visits at $500</span>
-                <span>$8,000</span>
-              </div>
-              <div class="bar-track">
-                <span class="bar-fill" style="width: 100%"></span>
-              </div>
-            </div>
-
-            <div class="bar-row">
-              <div class="bar-meta">
-                <span>Invoiced: one visit left off</span>
-                <span>$7,500</span>
-              </div>
-              <div class="bar-track">
-                <span class="bar-fill" style="width: 93.75%"></span>
-              </div>
-            </div>
-
-            <div class="bar-row">
-              <div class="bar-meta">
-                <span>Collected: sponsor held three visits</span>
-                <span>$6,000</span>
-              </div>
-              <div class="bar-track">
-                <span class="bar-fill bar-fill-accent" style="width: 75%"></span>
-              </div>
-            </div>
-
-            <div class="find">
-              <span class="big">$2,000 to recover</span>
-              <p>Send an invoice for the missing $500 visit. Send visit records to release the $1,500 on hold. These are two different problems, so they need two different fixes.</p>
-            </div>
-            <p class="caption" style="margin: 12px 0 0;">Made-up numbers, for explanation only.</p>
+          <div>
+            <h3>How I work through it</h3>
+            <ol class="steps">
+              <li><b>Start with the contract.</b> It says what the sponsor pays for, and when each item can be billed.</li>
+              <li><b>Count what was earned.</b> Only completed work counts.</li>
+              <li><b>Compare with invoices.</b> Work that was never billed needs an invoice.</li>
+              <li><b>Compare invoices with payments.</b> Find out why a balance is unpaid before asking for it again.</li>
+            </ol>
+            <p class="control"><b>Who checks it:</b> the study team confirms the visits, finance prepares the invoice, and someone other than the preparer reviews the final reconciliation.</p>
           </div>
         </div>
+
         <div id="try-trial" class="try">
-          <div class="try-head"><div><h3>Your turn: can we close Study CT-104?</h3><p>The coordinator says participant activity is complete. Review the records and decide whether finance can sign off.</p></div><span class="anon-tag">Simulated</span></div>
+          <div class="try-head"><div><h3>Try it: can we close Study CT-104?</h3><p>The coordinator says participant activity is complete. Review the records and decide whether finance can sign off.</p></div><span class="anon-tag">Simulated</span></div>
           <div class="dots" id="dots" aria-hidden="true"></div>
           <p class="caption" id="step-count" aria-live="polite">Step 1 of 5</p>
           <div data-step><h4 tabindex="-1">Review the records</h4>
             <div class="recs">
-              <div><b>Sponsor agreement</b>Each completed billable visit earns $1,000. Sponsor acceptance of the final data earns a $1,500 closeout fee.</div>
+              <div><b>Sponsor agreement</b>Each completed billable visit earns $1,000. A $1,500 final-data fee can be billed as soon as the sponsor accepts the final data.</div>
               <div><b>Study activity</b>Six billable visits are complete. The sponsor accepted the final data.</div>
-              <div><b>Invoice register</b>INV-104 billed five visits for $5,000. The sixth visit and the closeout fee are not on any invoice.</div>
+              <div><b>Invoice register</b>INV-104 billed five visits for $5,000. The sixth visit and the final-data fee are not on any invoice.</div>
               <div><b>Cash received</b>$4,000 was applied to INV-104. The sponsor gave no reason for paying less.</div>
             </div></div>
           <div data-step hidden><h4 tabindex="-1">Reconcile the study</h4>
             <form id="recon" novalidate><div class="nums" id="nums"></div><button class="btn btn-primary">Check my numbers</button><p class="fb" id="recon-fb" role="status"></p></form>
-            <details><summary>Show the calculation</summary><p>Six visits at $1,000 plus the $1,500 fee is $7,500 earned. $7,500 earned less $5,000 invoiced leaves $2,500 never billed. $5,000 invoiced less $4,000 received leaves $1,000 open.</p></details></div>
+            <details><summary>Show the calculation</summary><p>Six visits at $1,000 plus the $1,500 final-data fee is $7,500 earned. $7,500 earned less $5,000 invoiced leaves $2,500 never billed. $5,000 invoiced less $4,000 received leaves $1,000 open.</p></details></div>
           <div data-step hidden><h4 tabindex="-1">Look into the short payment</h4>
             <form class="pickone" data-a="1" data-ok="Right. Confirm the balance and the support before you ask the sponsor for anything." data-no="Not yet. First make sure the balance is real: check how the cash was applied, the contract rates and any dispute."><fieldset><legend>What would you check first?</legend>
               <label><input type="radio" name="q1" id="q1a" value="0">Send the full $5,000 invoice again.</label>
@@ -1118,9 +1094,17 @@
             <form class="pickone" data-a="1" data-ok="Right. The visits are finished, but the money is not." data-no="Not yet. Finished visits do not mean finished finances. There is still money to bill and collect."><fieldset><legend>Can finance sign off today?</legend>
               <label><input type="radio" name="q2" id="q2a" value="0">Yes. Participant activity is complete.</label>
               <label><input type="radio" name="q2" id="q2b" value="1">No. Keep the financial closeout open.</label></fieldset><button class="btn btn-primary">Check my answer</button><p class="fb" role="status"></p></form></div>
-          <div data-step hidden><h4 tabindex="-1">What I would tell the study team</h4>
-            <div class="find" style="margin-top:0"><span class="big">$3,500 still to bring in</span><p>I would keep the study open financially. We need to bill $2,500 of completed work and settle the $1,000 still open on INV-104.</p></div>
-            <h4 style="margin-top:22px">Before sign-off</h4><ul class="steps"><li>Send the $2,500 invoice with visit records and proof the data was accepted.</li><li>Find out why $1,000 is unpaid, and record how it was settled.</li><li>Review the last expenses and credits, reconcile the final balances and get approval.</li></ul></div>
+          <div data-step hidden><h4 tabindex="-1">My decision</h4>
+            <span class="big" style="display:block;font-size:clamp(25px,3.6vw,36px);line-height:1.15;font-weight:700">$2,500 to bill, $1,000 to follow up</span>
+            <p style="margin-top:10px">I would keep the study open financially. I need to bill $2,500 for the sixth visit and the final-data fee, then look into the $1,000 still open on INV-104.</p>
+            <p class="tie-title">Where the $7,500 earned stands</p>
+            <div class="tie"><div style="flex:4000"><b>$4,000</b>collected</div><div class="t2" style="flex:1000"><b>$1,000</b>open</div><div class="t3" style="flex:2500"><b>$2,500</b>to bill</div></div>
+            <div class="recs three">
+              <div><b>$1,000 open on INV-104</b>Five visits were billed for $5,000 and the sponsor paid $4,000. Check how the payment was applied, and any credits or disputes, then follow up.</div>
+              <div><b>$1,000 for the sixth visit</b>It was completed but never billed. Invoice it with the visit record.</div>
+              <div><b>$1,500 final-data fee</b>The sponsor accepted the data, so it can be billed now. Invoice it with proof of acceptance.</div>
+            </div>
+            <h4 style="margin-top:22px">Before sign-off</h4><ul class="steps"><li>Confirm that pass-through costs, such as IRB fees, were billed.</li><li>Review the last expenses and credits.</li><li>Record how each open item was settled, and get the final reconciliation reviewed.</li></ul></div>
           <div class="try-nav"><button type="button" class="btn" id="back" disabled>Back</button><button type="button" class="btn btn-dark" id="next">Next</button></div>
         </div>
       </div>
@@ -1140,8 +1124,9 @@
               <li><b>Match the bank to the books.</b> Every difference needs a reason.</li>
               <li><b>Add costs that belong to this month.</b> Staff may have worked days that have not been paid yet.</li>
               <li><b>Spread costs that cover many months.</b> A year of insurance is not one month’s cost.</li>
-              <li><b>Review before reporting.</b> Ask whether the result makes sense, and keep the support.</li>
+              <li><b>Review before reporting.</b> Ask whether the result makes sense.</li>
             </ol>
+            <p class="control"><b>Who checks it:</b> every entry keeps its support, such as the bank statement or payroll report, and someone other than the preparer reviews it.</p>
 
             <div class="tools-block">
               <span class="tools-label">What this covers</span>
@@ -1201,7 +1186,7 @@
           </div>
         </div>
         <div class="try">
-          <div class="try-head"><div><h3>Your turn: which item changes the books?</h3><p>In February the clinic’s bank statement shows $21,300 and its ledger shows $20,240. Select every item that needs an entry in the books.</p></div><span class="anon-tag">Simulated</span></div>
+          <div class="try-head"><div><h3>Try it: which item changes the books?</h3><p>In February the clinic’s bank statement shows $21,300 and its ledger shows $20,240. Select every item that needs an entry in the books.</p></div><span class="anon-tag">Simulated</span></div>
           <form id="bank"><fieldset><legend class="sr">Items to review</legend>
             <label><input type="checkbox" id="b1" value="dep">$900 deposit the bank has not shown yet</label>
             <label><input type="checkbox" id="b2" value="chk">$2,000 check that has not been cashed</label>
@@ -1257,7 +1242,9 @@
               <span>Monthly spend from here</span>
               <span id="rv" class="slider-val">$12,000</span>
             </label>
-            <input type="range" id="rate" min="6000" max="16000" step="1000" value="12000">
+            <input type="range" id="rate" min="6000" max="16000" step="500" value="12000">
+            <div class="scen" id="scen" role="group" aria-label="Spending scenarios"><button type="button" class="btn btn-subtle" data-r="12000">Staff overrun repeats</button><button type="button" class="btn btn-subtle" data-r="10500">Staff overrun was one-time</button><button type="button" class="btn btn-subtle" data-r="8000">What it takes to finish</button></div>
+            <p class="caption" id="scen-note" aria-live="polite" style="margin:0"></p>
 
             <div class="find" aria-live="polite">
               <span class="big" id="ans">Lasts 4 more months</span>
@@ -1268,7 +1255,7 @@
         </div>
         <div class="try">
           <h3>What I would ask before cutting anything</h3>
-          <div class="recs three"><div><b>Will the staff cost repeat?</b>If the extra $9,000 was a one-time cost, the forecast is too gloomy.</div><div><b>Were supplies bought early?</b>If so, the $3,000 overspend may even out in later months.</div><div><b>What is already committed?</b>Orders and pay already promised come out of the $48,000 first.</div></div>
+          <div class="recs three"><div><b>Will the staff cost repeat?</b>If not, spending drops to $10,500 a month. That still ends $15,000 short, so it helps but does not solve it.</div><div><b>Were supplies bought early?</b>If so, the $3,000 overspend may even out in later months.</div><div><b>What is already committed?</b>Orders and pay already promised come out of the $48,000 first.</div></div>
         </div>
       </div>
     </section>
@@ -1362,6 +1349,13 @@
         const shortfall = rate * 6 - remainingBudget;
 
         $('rv').textContent = usd(rate);
+        const notes = {
+          12000: 'Spending stays at the six-month average: $72,000 ÷ 6.',
+          10500: 'The $9,000 staff overrun averaged $1,500 a month. Without it, $12,000 becomes $10,500.',
+          8000: 'The $48,000 left, spread over six months.'
+        };
+        $('scen-note').textContent = notes[rate] || '';
+        $('scen').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.r === rate)); });
 
         $('months').innerHTML = Array.from({ length: 12 }, function (_, i) {
           if (i < 6) {
@@ -1387,6 +1381,7 @@
       }
 
       $('rate').addEventListener('input', drawRunway);
+      $('scen').addEventListener('click', function (e) { const b = e.target.closest('button'); if (b) { $('rate').value = b.dataset.r; drawRunway(); } });
       drawRunway();
 
 
@@ -1394,7 +1389,7 @@
          3. Practice Cases
          -------------------------------------------------------------------- */
       const lines = [
-        ['earned', 'Total earned', 7500, 'Six visits at $1,000, plus the closeout fee.'],
+        ['earned', 'Total earned', 7500, 'Six visits at $1,000, plus the final-data fee.'],
         ['billed', 'Total invoiced', 5000, 'Use the invoice register.'],
         ['cash', 'Cash received', 4000, 'Use the amount applied to INV-104.'],
         ['open', 'Still open on the invoice', 1000, 'Invoiced less cash received.'],
@@ -1428,6 +1423,17 @@
         const c = Array.from(this.querySelectorAll(':checked'), function (i) { return i.value; }).join();
         $('bank-fb').textContent = !c ? 'Choose at least one item first.' : c === 'fee' ? 'Right. Record the $40 fee. The deposit and the check only need time to reach the bank.' : 'Not yet. Which item is missing from the ledger itself, and not just from the bank?';
       });
+
+      const tabs = Array.from(document.querySelectorAll('#secbar a'));
+      function markSection() {
+        const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        let now = -1;
+        tabs.forEach(function (a, i) { if (document.querySelector(a.hash).getBoundingClientRect().top < window.innerHeight * 0.4) now = i; });
+        if (end) now = tabs.length - 1;
+        tabs.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      }
+      window.addEventListener('scroll', markSection, { passive: true });
+      markSection();
 
       const steps = Array.from(document.querySelectorAll('[data-step]'));
       let step = 0;
