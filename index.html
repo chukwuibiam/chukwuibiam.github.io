@@ -706,7 +706,7 @@
       padding-left: 14px;
     }
 
-    table.fin-table tr:last-child td {
+    table.fin-table:not(.calc) tr:last-child td {
       font-weight: 700;
       border-bottom: 2px solid var(--line-strong);
     }
@@ -873,35 +873,17 @@
 
 
     /* ==========================================================================
-       12. Practice Cases
+       12. Worked Cases
        ========================================================================== */
     .try { margin-top: clamp(28px, 4vw, 48px); padding: clamp(20px, 3.4vw, 36px); border: 1.5px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); scroll-margin-top: 20px; }
     .try h3 { font-size: clamp(21px, 2.6vw, 27px); margin-bottom: 8px; }
     .try h4 { font: 700 18px/1.3 "Space Grotesk", sans-serif; margin: 0 0 14px; outline: none; }
     .try-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .try-head .anon-tag { flex: none; }
-    .dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
-    .dots i { height: 8px; border-radius: 4px; background: var(--bar-track); }
-    .dots .on { background: var(--bar); }
     .recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
     .recs > div { padding: 16px 18px; border-radius: var(--radius-sm); background: var(--mint-soft); font-size: 15.5px; }
     .recs b { display: block; margin-bottom: 4px; }
-    .nums { display: grid; gap: 0; margin-bottom: 18px; max-width: 640px; }
-    .nums label { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 4px 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
-    .nums input { width: 100%; min-height: 44px; padding: 6px 12px; font: 500 16px "Inter", sans-serif; color: var(--ink); background: var(--bg); border: 1.5px solid var(--soft); border-radius: var(--radius-sm); text-align: right; }
-    .nums em { grid-column: 1 / -1; font-style: normal; font-size: 14.5px; font-weight: 600; }
-    .nums em:empty { display: none; }
-    .try fieldset { border: 0; padding: 0; margin: 0 0 16px; }
-    .try legend { font-weight: 600; margin-bottom: 8px; }
-    .try fieldset label { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 9px 14px; margin-bottom: 8px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
-    .try fieldset label:has(:checked) { border-color: var(--line-strong); background: var(--mint-soft); }
-    .try fieldset input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
-    .fb { margin: 14px 0 0; font-weight: 600; }
-    .fb:empty { display: none; }
-    .try details { margin-top: 18px; }
-    .try summary { min-height: 44px; display: list-item; padding: 10px 0; font-weight: 600; cursor: pointer; }
-    .try-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
     .even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 860px) { .even { grid-template-columns: minmax(0, 1fr); } }
     .control { font-size: 15.5px; color: var(--soft); }
@@ -913,6 +895,16 @@
     .tie .t2 { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line-strong); min-width: 78px; }
     .tie .t3 { background: var(--mint); color: var(--mint-ink); }
     .recon-row .num, .recon-total .num { flex: none; }
+    .solve { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: s; }
+    .solve > li { position: relative; padding: 0 0 30px 58px; counter-increment: s; }
+    .solve > li::before { content: counter(s); position: absolute; left: 0; top: -5px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 16px/1 "Space Grotesk", sans-serif; }
+    .solve > li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 39px; bottom: 13px; width: 2px; background: var(--line); }
+    .solve h4 { font-size: 20px; margin-bottom: 8px; }
+    .solve .steps { margin-bottom: 0; }
+    .solve li > :last-child { margin-bottom: 0; }
+    .calc { max-width: 640px; margin-bottom: 16px; }
+    .solve blockquote { margin: 0; padding: 14px 18px; max-width: 64ch; border-left: 4px solid var(--line-strong); background: var(--bg-alt); font-size: 15.5px; }
+    @media (max-width: 560px) { .solve > li { padding-left: 0; } .solve > li::before { position: static; margin-bottom: 10px; } .solve > li:not(:last-child)::after { display: none; } }
     .bridge { font-size: 15px; color: var(--soft); }
     .anchor { display: block; margin-bottom: 6px; color: var(--ink); }
     .scen { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
@@ -927,7 +919,6 @@
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     [hidden] { display: none !important; }
     @media (max-width: 700px) { .recs, .three { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 420px) { .nums label { grid-template-columns: minmax(0, 1fr) 104px; } }
   </style>
 </head>
 <body>
@@ -961,9 +952,9 @@
         <div class="hero-copy">
           <span class="eyebrow">Accountant, clinical-trial finance</span>
           <h1>Turning complex trial budgets and monthly closes into clear decisions.</h1>
-          <p>I manage the finances of 80+ active clinical-trial accounts at an academic cancer center: invoicing, reconciliations, sponsor follow-up and quarterly reporting. Below are three simulated examples of how I work through common accounting questions. You can try each one yourself.</p>
+          <p>I manage the finances of 80+ active clinical-trial accounts at an academic cancer center: invoicing, reconciliations, sponsor follow-up and quarterly reporting. Below are three simulated examples that show how I work through common accounting questions.</p>
           <div class="cta-row">
-            <a href="#try-trial" class="btn btn-dark">Try the trial case</a>
+            <a href="#try-trial" class="btn btn-dark">See how I solve a case</a>
             <a href="mailto:chuksnaya@gmail.com" class="btn">Email me</a>
             <a href="https://www.linkedin.com/in/chuks-i-359001142" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
           </div>
@@ -1056,59 +1047,46 @@
           <div>
             <p>When a sponsor funds a clinical trial, the money does not arrive all at once. The site does the work, bills for it, then collects. Post-award accounting follows the money through those three stages after the agreement is signed.</p>
             <p>Work that was never billed and an invoice that was never fully paid look alike from a distance. They need different fixes, so I keep them apart.</p>
-            <div class="tools-block">
+            </div>
+          <div>
               <span class="tools-label">Systems I use</span>
               <div class="pill-row"><span class="pill">OnCore CTMS</span><span class="pill">PeopleSoft</span><span class="pill">Greenphire</span><span class="pill">PayTrac</span></div>
-            </div>
-          </div>
-          <div>
-            <h3>How I work through it</h3>
-            <ol class="steps">
-              <li><b>Start with the contract.</b> It says what the sponsor pays for, and when each item can be billed.</li>
-              <li><b>Count what was earned.</b> Only completed work counts.</li>
-              <li><b>Compare with invoices.</b> Work that was never billed needs an invoice.</li>
-              <li><b>Compare invoices with payments.</b> Find out why a balance is unpaid before asking for it again.</li>
-            </ol>
             <p class="control"><b>Who checks it:</b> the study team confirms the visits, finance prepares the invoice, and someone other than the preparer reviews the final reconciliation.</p>
           </div>
         </div>
 
         <div id="try-trial" class="try">
-          <div class="try-head"><div><h3>Try it: can we close Study CT-104?</h3><p>The coordinator says participant activity is complete. Review the records and decide whether finance can sign off.</p></div><span class="anon-tag">Simulated</span></div>
-          <div class="dots" id="dots" aria-hidden="true"></div>
-          <p class="caption" id="step-count" aria-live="polite">Step 1 of 5</p>
-          <div data-step><h4 tabindex="-1">Review the records</h4>
-            <div class="recs">
-              <div><b>Sponsor agreement</b>Each completed billable visit earns $1,000. A $1,500 final-data fee can be billed as soon as the sponsor accepts the final data.</div>
-              <div><b>Study activity</b>Six billable visits are complete. The sponsor accepted the final data.</div>
-              <div><b>Invoice register</b>INV-104 billed five visits for $5,000. The sixth visit and the final-data fee are not on any invoice.</div>
-              <div><b>Cash received</b>$4,000 was applied to INV-104. The sponsor gave no reason for paying less.</div>
-            </div></div>
-          <div data-step hidden><h4 tabindex="-1">Reconcile the study</h4>
-            <form id="recon" novalidate><div class="nums" id="nums"></div><button class="btn btn-primary">Check my numbers</button><p class="fb" id="recon-fb" role="status"></p></form>
-            <details><summary>Show the calculation</summary><p>Six visits at $1,000 plus the $1,500 final-data fee is $7,500 earned. $7,500 earned less $5,000 invoiced leaves $2,500 never billed. $5,000 invoiced less $4,000 received leaves $1,000 open.</p></details></div>
-          <div data-step hidden><h4 tabindex="-1">Look into the short payment</h4>
-            <form class="pickone" data-a="1" data-ok="Right. Confirm the balance and the support before you ask the sponsor for anything." data-no="Not yet. First make sure the balance is real: check how the cash was applied, the contract rates and any dispute."><fieldset><legend>What would you check first?</legend>
-              <label><input type="radio" name="q1" id="q1a" value="0">Send the full $5,000 invoice again.</label>
-              <label><input type="radio" name="q1" id="q1b" value="1">Verify the cash application, contract rates, invoice support, and any credits or disputes.</label>
-              <label><input type="radio" name="q1" id="q1c" value="2">Write off the difference.</label></fieldset><button class="btn btn-primary">Check my answer</button><p class="fb" role="status"></p></form>
-            <details><summary>Read a sample note to the sponsor</summary><p>We applied your $4,000 payment to invoice INV-104 for $5,000, which leaves a $1,000 balance. Could you tell us whether a charge is in dispute, a payment is pending, or you need more documentation?</p></details></div>
-          <div data-step hidden><h4 tabindex="-1">Decide whether to close</h4>
-            <form class="pickone" data-a="1" data-ok="Right. The visits are finished, but the money is not." data-no="Not yet. Finished visits do not mean finished finances. There is still money to bill and collect."><fieldset><legend>Can finance sign off today?</legend>
-              <label><input type="radio" name="q2" id="q2a" value="0">Yes. Participant activity is complete.</label>
-              <label><input type="radio" name="q2" id="q2b" value="1">No. Keep the financial closeout open.</label></fieldset><button class="btn btn-primary">Check my answer</button><p class="fb" role="status"></p></form></div>
-          <div data-step hidden><h4 tabindex="-1">My decision</h4>
-            <span class="big" style="display:block;font-size:clamp(25px,3.6vw,36px);line-height:1.15;font-weight:700">$2,500 to bill, $1,000 to follow up</span>
-            <p style="margin-top:10px">I would keep the study open financially. I need to bill $2,500 for the sixth visit and the final-data fee, then look into the $1,000 still open on INV-104.</p>
-            <p class="tie-title">Where the $7,500 earned stands</p>
-            <div class="tie"><div style="flex:4000"><b>$4,000</b>collected</div><div class="t2" style="flex:1000"><b>$1,000</b>open</div><div class="t3" style="flex:2500"><b>$2,500</b>to bill</div></div>
-            <div class="recs three">
-              <div><b>$1,000 open on INV-104</b>Five visits were billed for $5,000 and the sponsor paid $4,000. Check how the payment was applied, and any credits or disputes, then follow up.</div>
-              <div><b>$1,000 for the sixth visit</b>It was completed but never billed. Invoice it with the visit record.</div>
-              <div><b>$1,500 final-data fee</b>The sponsor accepted the data, so it can be billed now. Invoice it with proof of acceptance.</div>
-            </div>
-            <h4 style="margin-top:22px">Before sign-off</h4><ul class="steps"><li>Confirm that pass-through costs, such as IRB fees, were billed.</li><li>Review the last expenses and credits.</li><li>Record how each open item was settled, and get the final reconciliation reviewed.</li></ul></div>
-          <div class="try-nav"><button type="button" class="btn" id="back" disabled>Back</button><button type="button" class="btn btn-dark" id="next">Next</button></div>
+          <div class="try-head"><div><h3>How I would handle it: can we close Study CT-104?</h3><p>The study coordinator says all participant visits are done and asks finance to close the study. Here is how I would work through it.</p></div><span class="anon-tag">Simulated</span></div>
+          <div class="find" style="margin-top:6px"><span class="big">Not yet: $2,500 to bill, $1,000 to follow up</span><p>The visits are finished, but the money is not. I would keep the study open financially until both are settled.</p></div>
+          <ol class="solve">
+            <li><h4>I start with the agreement and the records</h4>
+              <p>Before I look at any balance, I need to know what the sponsor agreed to pay for and what was actually done.</p>
+              <div class="recs">
+                <div><b>Sponsor agreement</b>$1,000 for each completed visit, plus a $1,500 final-data fee once the sponsor accepts the final data.</div>
+                <div><b>Study activity</b>Six visits are complete, and the sponsor has accepted the final data.</div>
+                <div><b>Invoice register</b>One invoice, INV-104, billed five visits for $5,000.</div>
+                <div><b>Cash received</b>The sponsor paid $4,000 on INV-104 and gave no reason for paying less.</div>
+              </div></li>
+            <li><h4>I tie out what was earned, billed and collected</h4>
+              <table class="fin-table calc"><tbody>
+                <tr><td>Earned: six visits at $1,000, plus the $1,500 fee</td><td>$7,500</td></tr>
+                <tr><td>Billed on INV-104</td><td>$5,000</td></tr>
+                <tr><td>Collected</td><td>$4,000</td></tr>
+              </tbody></table>
+              <p>Every dollar earned should be in one of three places: collected, open on an invoice, or still to bill.</p>
+              <div class="tie"><div style="flex:4000"><b>$4,000</b>collected</div><div class="t2" style="flex:1000"><b>$1,000</b>open</div><div class="t3" style="flex:2500"><b>$2,500</b>to bill</div></div>
+              <p>The open $1,000 and the unbilled $2,500 are different problems, so I handle them separately.</p></li>
+            <li><h4>I bill the $2,500 that was missed</h4>
+              <p>The sponsor will not pay for work it was never asked to pay for. I would send one new invoice with two lines and attach the support for each:</p>
+              <ul class="steps"><li><b>$1,000 for the sixth visit,</b> with the visit record.</li><li><b>$1,500 final-data fee,</b> with proof that the sponsor accepted the data. It can be billed now, while the study is still open.</li></ul></li>
+            <li><h4>I find out why $1,000 is unpaid</h4>
+              <p>I would not send the same invoice again. First I check our side: how the payment was applied, the contract rate, the support behind the invoice, and any credit or dispute. If the balance is right, I write to the sponsor:</p>
+              <blockquote>We applied your $4,000 payment to invoice INV-104 for $5,000, which leaves a $1,000 balance. Could you tell us whether a charge is in dispute, a payment is pending, or you need more documentation?</blockquote></li>
+            <li><h4>I tell the study team what is left before sign-off</h4>
+              <ul class="steps"><li>The $2,500 invoice is sent, and the $1,000 balance is settled with the reason on file.</li><li>Pass-through costs, such as IRB fees, have been billed.</li><li>The last expenses and credits are reviewed.</li><li>Someone other than the preparer reviews the final reconciliation.</li></ul>
+              <p>Once those are done, I would close the study.</p></li>
+          </ol>
+          <p class="caption" style="margin:0">Made-up numbers, for explanation only.</p>
         </div>
       </div>
     </section>
@@ -1190,12 +1168,17 @@
           </div>
         </div>
         <div class="try">
-          <div class="try-head"><div><h3>Try it: which item changes the books?</h3><p>In February the clinic’s bank statement shows $21,300 and its ledger shows $20,240. Select every item that needs an entry in the books.</p></div><span class="anon-tag">Simulated</span></div>
-          <form id="bank"><fieldset><legend class="sr">Items to review</legend>
-            <label><input type="checkbox" id="b1" value="dep">$900 deposit the bank has not shown yet</label>
-            <label><input type="checkbox" id="b2" value="chk">$2,000 check that has not been cashed</label>
-            <label><input type="checkbox" id="b3" value="fee">$40 bank fee missing from the ledger</label></fieldset><button class="btn btn-primary">Check my answer</button><p class="fb" id="bank-fb" role="status"></p></form>
-          <details><summary>Show the tie-out</summary><p>Bank: $21,300 + $900 − $2,000 = $20,200. Books: $20,240 − $40 = $20,200. The deposit and the check are timing differences, so I would confirm that they clear in March.</p></details>
+          <div class="try-head"><div><h3>How I decide what changes the books</h3><p>In February the clinic’s bank statement shows $21,300 and its ledger shows $20,240. Three items explain the gap, but only one needs an entry. I ask the same thing about each: is it missing from our books, or has the bank just not caught up?</p></div><span class="anon-tag">Simulated</span></div>
+          <div class="recs three">
+            <div><b>$900 deposit: no entry</b>We already recorded it. The bank has not shown it yet, so I add it to the bank side.</div>
+            <div><b>$2,000 check: no entry</b>We already recorded it. It has not been cashed yet, so I subtract it from the bank side.</div>
+            <div><b>$40 bank fee: record it</b>The bank took it and our books do not show it, so I enter it with the statement as support.</div>
+          </div>
+          <table class="fin-table calc" style="margin-top:18px"><tbody>
+            <tr><td>Bank: $21,300 + $900 &minus; $2,000</td><td>$20,200</td></tr>
+            <tr><td>Books: $20,240 &minus; $40</td><td>$20,200</td></tr>
+          </tbody></table>
+          <p style="margin:0">Both sides now agree. In March I would confirm that the deposit and the check cleared. If either one did not, I would find out why.</p>
         </div>
       </div>
     </section>
@@ -1302,7 +1285,7 @@
   </footer>
 
   <!-- ======================================================================
-       INTERACTIVE SCRIPTS (theme, spending slider, practice cases)
+       INTERACTIVE SCRIPTS (theme, spending slider, section bar)
        ====================================================================== -->
   <script>
     (function () {
@@ -1390,43 +1373,8 @@
 
 
       /* --------------------------------------------------------------------
-         3. Practice Cases
+         3. Section Bar
          -------------------------------------------------------------------- */
-      const lines = [
-        ['earned', 'Total earned', 7500, 'Six visits at $1,000, plus the final-data fee.'],
-        ['billed', 'Total invoiced', 5000, 'Use the invoice register.'],
-        ['cash', 'Cash received', 4000, 'Use the amount applied to INV-104.'],
-        ['open', 'Still open on the invoice', 1000, 'Invoiced less cash received.'],
-        ['unbilled', 'Earned but never billed', 2500, 'Earned less invoiced.']
-      ];
-      $('nums').innerHTML = lines.map(function (l) {
-        return '<label for="n-' + l[0] + '"><span>' + l[1] + ' ($)</span><input id="n-' + l[0] + '" inputmode="decimal" autocomplete="off"><em id="h-' + l[0] + '"></em></label>';
-      }).join('');
-      $('recon').addEventListener('submit', function (e) {
-        e.preventDefault();
-        let right = 0;
-        lines.forEach(function (l) {
-          const v = $('n-' + l[0]).value.replace(/[$,\s]/g, '');
-          const ok = v !== '' && Number(v) === l[2];
-          right += ok;
-          $('h-' + l[0]).textContent = ok ? 'Correct' : 'Not yet. ' + l[3];
-        });
-        $('recon-fb').textContent = right === 5 ? 'All five are right. The $1,000 and the $2,500 are separate problems: one needs follow-up, the other needs an invoice.' : right + ' of 5 are right.';
-      });
-
-      document.querySelectorAll('.pickone').forEach(function (f) {
-        f.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const c = f.querySelector(':checked');
-          f.querySelector('.fb').textContent = !c ? 'Choose an answer first.' : c.value === f.dataset.a ? f.dataset.ok : f.dataset.no;
-        });
-      });
-
-      $('bank').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const c = Array.from(this.querySelectorAll(':checked'), function (i) { return i.value; }).join();
-        $('bank-fb').textContent = !c ? 'Choose at least one item first.' : c === 'fee' ? 'Right. Record the $40 fee. The deposit and the check only need time to reach the bank.' : 'Not yet. Which item is missing from the ledger itself, and not just from the bank?';
-      });
 
       const tabs = Array.from(document.querySelectorAll('#secbar a'));
       function markSection() {
@@ -1439,20 +1387,6 @@
       window.addEventListener('scroll', markSection, { passive: true });
       markSection();
 
-      const steps = Array.from(document.querySelectorAll('[data-step]'));
-      let step = 0;
-      function showStep(i, focus) {
-        step = Math.max(0, Math.min(steps.length - 1, i));
-        steps.forEach(function (el, n) { el.hidden = n !== step; });
-        $('dots').innerHTML = steps.map(function (_, n) { return '<i class="' + (n <= step ? 'on' : '') + '"></i>'; }).join('');
-        $('step-count').textContent = 'Step ' + (step + 1) + ' of ' + steps.length;
-        $('back').disabled = step === 0;
-        $('next').disabled = step === steps.length - 1;
-        if (focus) steps[step].querySelector('h4').focus();
-      }
-      $('back').addEventListener('click', function () { showStep(step - 1, true); });
-      $('next').addEventListener('click', function () { showStep(step + 1, true); });
-      showStep(0);
 
     })();
   </script>
