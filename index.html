@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chukwu Ibiam | Accounting portfolio</title>
+  <meta name="description" content="Chukwu Ibiam, accountant in clinical-trial finance. Three simulated accounting cases you can work through.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Theme System (Light / Dark)
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --bg-alt: #f4f7f5;
+      --surface: #ffffff;
+      --ink: #0b0d0c;
+      --soft: #4c5450;
+      --line: #d9e0dc;
+      --line-strong: #0b0d0c;
+      --mint: #b8f5d0;
+      --mint-soft: #e6faee;
+      --mint-ink: #092c1b;
+      --bar: #0b0d0c;
+      --bar-track: #e6ece8;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(11, 13, 12, 0.05);
+      --shadow-lg: 0 20px 50px rgba(11, 13, 12, 0.22);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0d0c;
+      --bg-alt: #131715;
+      --surface: #171c19;
+      --ink: #f1f6f3;
+      --soft: #a4b0aa;
+      --line: #28312c;
+      --line-strong: #d5e3db;
+      --mint: #1c5c3d;
+      --mint-soft: #123323;
+      --mint-ink: #d7fbe5;
+      --bar: #b8f5d0;
+      --bar-track: #222a26;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       2. Base & Typography
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16.5px/1.62 "Inter", system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .big, .metric-val, .brand {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.6vw, 50px);
+      line-height: 1.07;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.1;
+      font-weight: 700;
+      max-width: 22ch;
+    }
+
+    h3 {
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      max-width: 64ch;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    small, .caption {
+      font-size: 13.5px;
+      color: var(--soft);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--bar);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ==========================================================================
+       3. Layout Containers & Bands
+       ========================================================================== */
+    .band {
+      padding: clamp(44px, 6vw, 84px) max(5vw, 20px);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .band-alt {
+      background: var(--bg-alt);
+    }
+
+    .in {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       4. Header & Navigation
+       ========================================================================== */
+    .site-header {
+      padding: 20px max(5vw, 20px) clamp(44px, 6vw, 76px);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding-bottom: 20px;
+      margin-bottom: clamp(32px, 5vw, 60px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      margin-right: auto;
+      font-size: 19px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--mint);
+      border: 2px solid var(--ink);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 20px;
+    }
+
+    .nav-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--soft);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      font: 600 14.5px/1 "Inter", system-ui, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-alt);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--mint);
+      color: var(--mint-ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.95);
+      background: var(--mint);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-dark:hover {
+      opacity: 0.9;
+      background: var(--ink);
+    }
+
+    .btn-subtle {
+      border-color: var(--line);
+      color: var(--ink);
+      font-size: 14px;
+      min-height: 40px;
+      padding: 0 14px;
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--ink);
+      background: var(--mint-soft);
+    }
+
+    .theme-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line);
+      background: var(--bg-alt);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font: 600 13.5px/1 "Inter", system-ui, sans-serif;
+      transition: border-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--ink);
+    }
+
+    /* ==========================================================================
+       5. Hero Section & Index Cards
+       ========================================================================== */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--mint-ink);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-copy p {
+      font-size: 17.5px;
+      color: var(--soft);
+      margin-top: 20px;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pick {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pick-card {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 20px;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line);
+      background: var(--bg-alt);
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .pick-card:hover {
+      border-color: var(--ink);
+      background: var(--mint-soft);
+      transform: translateY(-2px);
+    }
+
+    .pick-card svg {
+      width: 76px;
+      height: 50px;
+      display: block;
+    }
+
+    .pick-card b {
+      display: block;
+      font: 700 18px/1.2 "Space Grotesk", sans-serif;
+      margin-bottom: 4px;
+    }
+
+    .pick-card span.pick-q {
+      display: block;
+      font-size: 14.5px;
+      color: var(--soft);
+      line-height: 1.4;
+    }
+
+    .pick-arrow {
+      font-size: 18px;
+      color: var(--soft);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .pick-card:hover .pick-arrow {
+      transform: translateX(3px);
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       6. Credentials & Impact Metrics Strip
+       ========================================================================== */
+    .metrics-band {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+      padding: 28px max(5vw, 20px);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .metric-item {
+      padding-left: 16px;
+      border-left: 3px solid var(--mint);
+    }
+
+    .metric-val {
+      display: block;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13.5px;
+      color: var(--soft);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 820px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       7. Project Sections (Shared Layout, Pills, Findings)
+       ========================================================================== */
+    .section-kicker {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--soft);
+      margin-bottom: 8px;
+    }
+
+    .ex {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+      gap: clamp(32px, 5vw, 68px);
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .ex {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .steps {
+      margin: 0 0 24px;
+      padding-left: 22px;
+    }
+
+    .steps li {
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    .tools-block {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tools-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--soft);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--mint-soft);
+      color: var(--mint-ink);
+      border: 1px solid color-mix(in srgb, var(--mint) 65%, var(--line));
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .work-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .anon-tag {
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--soft);
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .find {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      background: var(--mint-soft);
+      border-left: 4px solid var(--line-strong);
+    }
+
+    .find .big {
+      font-size: clamp(26px, 3.8vw, 36px);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .find p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       8. Section 1: Post-Award Horizontal Bars
+       ========================================================================== */
+    .bar-row {
+      margin-bottom: 18px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .bar-meta span:last-child {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 36px;
+      background: var(--bar-track);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      display: block;
+      height: 100%;
+      background: var(--bar);
+      border-radius: 5px;
+    }
+
+    .bar-fill-accent {
+      background: var(--mint);
+      border: 1.5px solid var(--line-strong);
+    }
+
+    /* ==========================================================================
+       9. Section 2: Financial Accounting Reconciliation & Tables
+       ========================================================================== */
+    .recon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 560px) {
+      .recon-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .recon-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: var(--bg-alt);
+    }
+
+    .recon-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--soft);
+      margin-bottom: 10px;
+    }
+
+    .recon-rows {
+      flex: 1 1 auto;
+    }
+
+    .recon-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 14.5px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .recon-row:last-child {
+      border-bottom: none;
+    }
+
+    .recon-total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px solid var(--line-strong);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    table.fin-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+
+    table.fin-table caption {
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--soft);
+      padding-bottom: 8px;
+    }
+
+    table.fin-table td {
+      padding: 9px 0;
+      font-size: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    table.fin-table td + td {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-left: 14px;
+    }
+
+    table.fin-table tr:last-child td {
+      font-weight: 700;
+      border-bottom: 2px solid var(--line-strong);
+    }
+
+    /* ==========================================================================
+       10. Section 3: Accounting Analysis 12-Month Runway & Slider
+       ========================================================================== */
+    #months {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 5px;
+      margin: 12px 0 10px;
+    }
+
+    #months span {
+      height: 68px;
+      display: grid;
+      place-items: end center;
+      padding-bottom: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1.5px solid var(--line-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #months .s {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    @media (max-width: 640px) {
+      #months {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #months span {
+        height: 52px;
+      }
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: var(--soft);
+      margin-bottom: 18px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1.5px solid var(--line-strong);
+      display: inline-block;
+    }
+
+    .swatch-spent {
+      background: var(--ink);
+    }
+
+    .swatch-covered {
+      background: var(--mint);
+    }
+
+    .swatch-empty {
+      background: transparent;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 600;
+      font-size: 15.5px;
+      margin-bottom: 6px;
+    }
+
+    .slider-val {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 40px;
+      accent-color: var(--ink);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       11. Footer / About Section
+       ========================================================================== */
+    .site-footer {
+      background: var(--bg-alt);
+      border-top: 3px solid var(--mint);
+      padding: clamp(48px, 6vw, 80px) max(5vw, 20px);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .footer-bio p {
+      margin-top: 16px;
+      color: var(--soft);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .about-dl {
+      margin: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .about-dl div {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-dl div:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .about-dl dt {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--soft);
+      margin-bottom: 4px;
+    }
+
+    .about-dl dd {
+      margin: 0;
+      font-size: 15.5px;
+    }
+
+
+    /* ==========================================================================
+       12. Practice Cases
+       ========================================================================== */
+    .try { margin-top: clamp(28px, 4vw, 48px); padding: clamp(20px, 3.4vw, 36px); border: 1.5px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); scroll-margin-top: 20px; }
+    .try h3 { font-size: clamp(21px, 2.6vw, 27px); margin-bottom: 8px; }
+    .try h4 { font: 700 18px/1.3 "Space Grotesk", sans-serif; margin: 0 0 14px; outline: none; }
+    .try-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .try-head .anon-tag { flex: none; }
+    .dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
+    .dots i { height: 8px; border-radius: 4px; background: var(--bar-track); }
+    .dots .on { background: var(--bar); }
+    .recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
+    .recs > div { padding: 16px 18px; border-radius: var(--radius-sm); background: var(--mint-soft); font-size: 15.5px; }
+    .recs b { display: block; margin-bottom: 4px; }
+    .nums { display: grid; gap: 0; margin-bottom: 18px; max-width: 640px; }
+    .nums label { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 4px 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .nums input { width: 100%; min-height: 44px; padding: 6px 12px; font: 500 16px "Inter", sans-serif; color: var(--ink); background: var(--bg); border: 1.5px solid var(--soft); border-radius: var(--radius-sm); text-align: right; }
+    .nums em { grid-column: 1 / -1; font-style: normal; font-size: 14.5px; font-weight: 600; }
+    .nums em:empty { display: none; }
+    .try fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+    .try legend { font-weight: 600; margin-bottom: 8px; }
+    .try fieldset label { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 9px 14px; margin-bottom: 8px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+    .try fieldset label:has(:checked) { border-color: var(--line-strong); background: var(--mint-soft); }
+    .try fieldset input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+    .fb { margin: 14px 0 0; font-weight: 600; }
+    .fb:empty { display: none; }
+    .try details { margin-top: 18px; }
+    .try summary { min-height: 44px; display: list-item; padding: 10px 0; font-weight: 600; cursor: pointer; }
+    .try-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) { .recs, .three { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 420px) { .nums label { grid-template-columns: minmax(0, 1fr) 104px; } }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER, NAVIGATION & HERO
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="in">
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          Chukwu Ibiam
+        </a>
+        <div class="nav-links">
+          <a href="#post-award">Post-award</a>
+          <a href="#financial">Financial</a>
+          <a href="#analysis">Analysis</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="nav-actions">
+          <a href="Chukwu_Ibiam_Resume_Web.pdf" target="_blank" rel="noopener" class="btn btn-primary">Resume (PDF)</a>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            <span id="theme-icon" aria-hidden="true">◐</span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Accountant, clinical-trial finance</span>
+          <h1>Turning complex trial budgets and monthly closes into clear decisions.</h1>
+          <p>I manage the finances of 80+ active clinical-trial accounts at an academic cancer center: invoicing, reconciliations, sponsor follow-up and quarterly reporting. Below are three simulated examples of how I work through common accounting questions. You can try each one yourself.</p>
+          <div class="cta-row">
+            <a href="#try-trial" class="btn btn-dark">Try the trial case</a>
+            <a href="mailto:chuksnaya@gmail.com" class="btn">Email me</a>
+            <a href="https://www.linkedin.com/in/chuks-i-359001142" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="pick" aria-label="Accounting topics">
+          <a href="#post-award" class="pick-card">
+            <svg viewBox="0 0 96 64" aria-hidden="true" fill="var(--ink)">
+              <rect y="4" width="96" height="14" rx="2"/>
+              <rect y="25" width="88" height="14" rx="2"/>
+              <rect y="46" width="68" height="14" rx="2" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/>
+            </svg>
+            <div>
+              <b>Post-award accounting</b>
+              <span class="pick-q">Did we get paid for the work we did?</span>
+            </div>
+            <span class="pick-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="#financial" class="pick-card">
+            <svg viewBox="0 0 96 64" aria-hidden="true" fill="var(--ink)">
+              <rect x="0" y="14" width="40" height="46" rx="2"/>
+              <rect x="56" y="14" width="40" height="46" rx="2" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/>
+              <rect x="0" y="4" width="96" height="4" rx="2"/>
+            </svg>
+            <div>
+              <b>Financial accounting</b>
+              <span class="pick-q">Are this month’s books right?</span>
+            </div>
+            <span class="pick-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="#analysis" class="pick-card">
+            <svg viewBox="0 0 96 64" aria-hidden="true" fill="none" stroke="var(--ink)">
+              <path d="M2 58H94" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M6 10L70 56" stroke-width="6" stroke-linecap="round"/>
+              <path d="M6 10L92 56" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <b>Accounting analysis</b>
+              <span class="pick-q">Will the money last?</span>
+            </div>
+            <span class="pick-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       CREDENTIALS & IMPACT METRICS STRIP
+       ====================================================================== -->
+  <section class="metrics-band" aria-label="Key credentials and impact">
+    <div class="in">
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <span class="metric-val">80+</span>
+          <span class="metric-label">Active clinical-trial accounts managed (since Mar 2022)</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">&gt;$1M</span>
+          <span class="metric-label">Cash flow improved via contract review &amp; follow-up</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">&gt;90%</span>
+          <span class="metric-label">Aged receivables recovered</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">Master’s</span>
+          <span class="metric-label">Professional Accounting, Eastern Washington University</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MAIN CONTENT: THREE SIMULATED EXAMPLES
+       ====================================================================== -->
+  <main>
+
+    <!-- SECTION 1: POST-AWARD ACCOUNTING -->
+    <section id="post-award" class="band">
+      <div class="in">
+        <span class="section-kicker">01 &middot; Post-award accounting</span>
+        <h2>Did we get paid for the work we did?</h2>
+
+        <div class="ex">
+          <div>
+            <p>When a sponsor funds a clinical trial, the money does not arrive all at once. The site does the work, bills for it, then collects. Post-award accounting follows the money through those three stages after the agreement is signed.</p>
+            <h3>How I work through it</h3>
+            <ol class="steps">
+              <li><b>Start with the contract.</b> It says what the sponsor pays for, and how much.</li>
+              <li><b>Count what was earned.</b> Only completed work counts.</li>
+              <li><b>Compare with invoices.</b> Work that was never billed needs a new invoice.</li>
+              <li><b>Compare invoices with payments.</b> Find out why it is unpaid. Work that was held needs proof, not another invoice.</li>
+            </ol>
+
+            <div class="tools-block">
+              <span class="tools-label">Systems I use</span>
+              <div class="pill-row">
+                <span class="pill">OnCore CTMS</span>
+                <span class="pill">PeopleSoft</span>
+                <span class="pill">Greenphire</span>
+                <span class="pill">PayTrac</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card">
+            <div class="work-card-title">
+              <span>Example: one small trial</span>
+              <span class="anon-tag">Simulated</span>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>Earned: $2,000 start-up fee + 12 visits at $500</span>
+                <span>$8,000</span>
+              </div>
+              <div class="bar-track">
+                <span class="bar-fill" style="width: 100%"></span>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>Invoiced: one visit left off</span>
+                <span>$7,500</span>
+              </div>
+              <div class="bar-track">
+                <span class="bar-fill" style="width: 93.75%"></span>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>Collected: sponsor held three visits</span>
+                <span>$6,000</span>
+              </div>
+              <div class="bar-track">
+                <span class="bar-fill bar-fill-accent" style="width: 75%"></span>
+              </div>
+            </div>
+
+            <div class="find">
+              <span class="big">$2,000 to recover</span>
+              <p>Send an invoice for the missing $500 visit. Send visit records to release the $1,500 on hold. These are two different problems, so they need two different fixes.</p>
+            </div>
+            <p class="caption" style="margin: 12px 0 0;">Made-up numbers, for explanation only.</p>
+          </div>
+        </div>
+        <div id="try-trial" class="try">
+          <div class="try-head"><div><h3>Your turn: can we close Study CT-104?</h3><p>The coordinator says participant activity is complete. Review the records and decide whether finance can sign off.</p></div><span class="anon-tag">Simulated</span></div>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <p class="caption" id="step-count" aria-live="polite">Step 1 of 5</p>
+          <div data-step><h4 tabindex="-1">Review the records</h4>
+            <div class="recs">
+              <div><b>Sponsor agreement</b>Each completed billable visit earns $1,000. Sponsor acceptance of the final data earns a $1,500 closeout fee.</div>
+              <div><b>Study activity</b>Six billable visits are complete. The sponsor accepted the final data.</div>
+              <div><b>Invoice register</b>INV-104 billed five visits for $5,000. The sixth visit and the closeout fee are not on any invoice.</div>
+              <div><b>Cash received</b>$4,000 was applied to INV-104. The sponsor gave no reason for paying less.</div>
+            </div></div>
+          <div data-step hidden><h4 tabindex="-1">Reconcile the study</h4>
+            <form id="recon" novalidate><div class="nums" id="nums"></div><button class="btn btn-primary">Check my numbers</button><p class="fb" id="recon-fb" role="status"></p></form>
+            <details><summary>Show the calculation</summary><p>Six visits at $1,000 plus the $1,500 fee is $7,500 earned. $7,500 earned less $5,000 invoiced leaves $2,500 never billed. $5,000 invoiced less $4,000 received leaves $1,000 open.</p></details></div>
+          <div data-step hidden><h4 tabindex="-1">Look into the short payment</h4>
+            <form class="pickone" data-a="1" data-ok="Right. Confirm the balance and the support before you ask the sponsor for anything." data-no="Not yet. First make sure the balance is real: check how the cash was applied, the contract rates and any dispute."><fieldset><legend>What would you check first?</legend>
+              <label><input type="radio" name="q1" id="q1a" value="0">Send the full $5,000 invoice again.</label>
+              <label><input type="radio" name="q1" id="q1b" value="1">Verify the cash application, contract rates, invoice support, and any credits or disputes.</label>
+              <label><input type="radio" name="q1" id="q1c" value="2">Write off the difference.</label></fieldset><button class="btn btn-primary">Check my answer</button><p class="fb" role="status"></p></form>
+            <details><summary>Read a sample note to the sponsor</summary><p>We applied your $4,000 payment to invoice INV-104 for $5,000, which leaves a $1,000 balance. Could you tell us whether a charge is in dispute, a payment is pending, or you need more documentation?</p></details></div>
+          <div data-step hidden><h4 tabindex="-1">Decide whether to close</h4>
+            <form class="pickone" data-a="1" data-ok="Right. The visits are finished, but the money is not." data-no="Not yet. Finished visits do not mean finished finances. There is still money to bill and collect."><fieldset><legend>Can finance sign off today?</legend>
+              <label><input type="radio" name="q2" id="q2a" value="0">Yes. Participant activity is complete.</label>
+              <label><input type="radio" name="q2" id="q2b" value="1">No. Keep the financial closeout open.</label></fieldset><button class="btn btn-primary">Check my answer</button><p class="fb" role="status"></p></form></div>
+          <div data-step hidden><h4 tabindex="-1">What I would tell the study team</h4>
+            <div class="find" style="margin-top:0"><span class="big">$3,500 still to bring in</span><p>I would keep the study open financially. We need to bill $2,500 of completed work and settle the $1,000 still open on INV-104.</p></div>
+            <h4 style="margin-top:22px">Before sign-off</h4><ul class="steps"><li>Send the $2,500 invoice with visit records and proof the data was accepted.</li><li>Find out why $1,000 is unpaid, and record how it was settled.</li><li>Review the last expenses and credits, reconcile the final balances and get approval.</li></ul></div>
+          <div class="try-nav"><button type="button" class="btn" id="back" disabled>Back</button><button type="button" class="btn btn-dark" id="next">Next</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FINANCIAL ACCOUNTING -->
+    <section id="financial" class="band band-alt">
+      <div class="in">
+        <span class="section-kicker">02 &middot; Financial accounting</span>
+        <h2>Are this month’s books right?</h2>
+
+        <div class="ex">
+          <div>
+            <p>Financial accounting records what happened and reports it. At the end of each month, the accountant checks the records, adds what is missing, and prepares statements that people can rely on. This is called the month-end close.</p>
+            <h3>How I work through it</h3>
+            <ol class="steps">
+              <li><b>Match the bank to the books.</b> Every difference needs a reason.</li>
+              <li><b>Add costs that belong to this month.</b> Staff may have worked days that have not been paid yet.</li>
+              <li><b>Spread costs that cover many months.</b> A year of insurance is not one month’s cost.</li>
+              <li><b>Review before reporting.</b> Ask whether the result makes sense, and keep the support.</li>
+            </ol>
+
+            <div class="tools-block">
+              <span class="tools-label">What this covers</span>
+              <div class="pill-row">
+                <span class="pill">Month-End Close Checklist</span>
+                <span class="pill">Bank Reconciliation</span>
+                <span class="pill">Accrual &amp; Prepaid Schedules</span>
+                <span class="pill">Excel</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card">
+            <div class="work-card-title">
+              <span>Example: a small clinic closes January</span>
+              <span class="anon-tag">Simulated</span>
+            </div>
+
+            <!-- Side-by-side Bank & Book cards aligned cleanly with flexbox -->
+            <div class="recon-grid">
+              <div class="recon-card">
+                <div class="recon-title">Bank side</div>
+                <div class="recon-rows">
+                  <div class="recon-row"><span>Statement balance</span><span class="num">$18,400</span></div>
+                  <div class="recon-row"><span>Deposit not yet shown</span><span class="num">+ $800</span></div>
+                  <div class="recon-row"><span>Check not yet cashed</span><span class="num">&minus; $1,200</span></div>
+                </div>
+                <div class="recon-total"><span>True cash</span><span class="num">$18,000</span></div>
+              </div>
+
+              <div class="recon-card">
+                <div class="recon-title">Book side</div>
+                <div class="recon-rows">
+                  <div class="recon-row"><span>Ledger balance</span><span class="num">$18,050</span></div>
+                  <div class="recon-row"><span>Bank fee not recorded</span><span class="num">&minus; $50</span></div>
+                </div>
+                <div class="recon-total"><span>True cash</span><span class="num">$18,000</span></div>
+              </div>
+            </div>
+
+            <table class="fin-table">
+              <caption>Profit after adjustments</caption>
+              <tbody>
+                <tr><td>Profit before close</td><td>$6,350</td></tr>
+                <tr><td>Bank fee</td><td>&minus; $50</td></tr>
+                <tr><td>Wages earned, paid in February</td><td>&minus; $2,000</td></tr>
+                <tr><td>One month of $3,600 yearly insurance</td><td>&minus; $300</td></tr>
+                <tr><td>January profit</td><td>$4,000</td></tr>
+              </tbody>
+            </table>
+
+            <div class="find">
+              <span class="big">$4,000, not $6,350</span>
+              <p>Without the close, the clinic would overstate January profit by $2,350.</p>
+            </div>
+            <p class="caption" style="margin: 12px 0 0;">Made-up numbers, for explanation only.</p>
+          </div>
+        </div>
+        <div class="try">
+          <div class="try-head"><div><h3>Your turn: which item changes the books?</h3><p>In February the clinic’s bank statement shows $21,300 and its ledger shows $20,240. Select every item that needs an entry in the books.</p></div><span class="anon-tag">Simulated</span></div>
+          <form id="bank"><fieldset><legend class="sr">Items to review</legend>
+            <label><input type="checkbox" id="b1" value="dep">$900 deposit the bank has not shown yet</label>
+            <label><input type="checkbox" id="b2" value="chk">$2,000 check that has not been cashed</label>
+            <label><input type="checkbox" id="b3" value="fee">$40 bank fee missing from the ledger</label></fieldset><button class="btn btn-primary">Check my answer</button><p class="fb" id="bank-fb" role="status"></p></form>
+          <details><summary>Show the tie-out</summary><p>Bank: $21,300 + $900 − $2,000 = $20,200. Books: $20,240 − $40 = $20,200. The deposit and the check are timing differences, so I would confirm that they clear in March.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ACCOUNTING ANALYSIS -->
+    <section id="analysis" class="band">
+      <div class="in">
+        <span class="section-kicker">03 &middot; Accounting analysis</span>
+        <h2>Will the money last?</h2>
+
+        <div class="ex">
+          <div>
+            <p>Accounting analysis looks forward. It takes numbers already in the books, asks what they mean, and gives someone enough clarity to make a decision.</p>
+            <h3>How I work through it</h3>
+            <ol class="steps">
+              <li><b>Compare plan with actuals.</b> Six months in, this project planned to spend $60,000 and spent $72,000.</li>
+              <li><b>Find the cause.</b> Staff cost is $9,000 over plan and supplies are $3,000 over.</li>
+              <li><b>Project forward.</b> Divide the remaining budget by the monthly spend.</li>
+              <li><b>Give a choice, not just a number.</b> State what has to change, and by when.</li>
+            </ol>
+
+            <div class="tools-block">
+              <span class="tools-label">What this covers</span>
+              <div class="pill-row">
+                <span class="pill">Budget-vs-Actuals</span>
+                <span class="pill">Burn-Rate Model</span>
+                <span class="pill">Variance Analysis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card">
+            <div class="work-card-title">
+              <span>Example: a 12-month, $120,000 project</span>
+              <span class="anon-tag">Simulated</span>
+            </div>
+            <p style="font-size: 15px; color: var(--soft); margin-bottom: 10px;">$48,000 is left for the last six months. Move the slider to see how long it lasts.</p>
+
+            <div id="months" aria-hidden="true"></div>
+
+            <div class="legend" aria-hidden="true">
+              <span class="legend-item"><i class="swatch swatch-spent"></i>Already spent</span>
+              <span class="legend-item"><i class="swatch swatch-covered"></i>Covered</span>
+              <span class="legend-item"><i class="swatch swatch-empty"></i>Shortfall</span>
+            </div>
+
+            <label for="rate" class="slider-label">
+              <span>Monthly spend from here</span>
+              <span id="rv" class="slider-val">$12,000</span>
+            </label>
+            <input type="range" id="rate" min="6000" max="16000" step="1000" value="12000">
+
+            <div class="find" aria-live="polite">
+              <span class="big" id="ans">Lasts 4 more months</span>
+              <p id="why">At today’s pace the money runs out after month 10, ending $24,000 short. Spending must drop to $8,000/month to reach month 12.</p>
+            </div>
+            <p class="caption" style="margin: 12px 0 0;">Made-up numbers, for explanation only.</p>
+          </div>
+        </div>
+        <div class="try">
+          <h3>What I would ask before cutting anything</h3>
+          <div class="recs three"><div><b>Will the staff cost repeat?</b>If the extra $9,000 was a one-time cost, the forecast is too gloomy.</div><div><b>Were supplies bought early?</b>If so, the $3,000 overspend may even out in later months.</div><div><b>What is already committed?</b>Orders and pay already promised come out of the $48,000 first.</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       FOOTER / ABOUT SECTION
+       ====================================================================== -->
+  <footer id="about" class="site-footer">
+    <div class="in">
+      <div class="footer-grid">
+        <div class="footer-bio">
+          <span class="section-kicker">About</span>
+          <h2>Chukwu Ibiam</h2>
+          <p>I manage the finances of more than 80 active clinical-trial accounts at an academic cancer center: invoicing, reconciliations, sponsor follow-up and quarterly reporting. I’ve been doing this work since March 2022.</p>
+          <div class="footer-links">
+            <a href="mailto:chuksnaya@gmail.com" class="btn btn-dark">chuksnaya@gmail.com</a>
+            <a href="Chukwu_Ibiam_Resume_Web.pdf" target="_blank" rel="noopener" class="btn btn-primary">Resume (PDF)</a>
+            <a href="https://www.linkedin.com/in/chuks-i-359001142" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+          </div>
+        </div>
+
+        <dl class="about-dl">
+          <div>
+            <dt>Results</dt>
+            <dd>Recovered over 90% of aged receivables. Improved cash flow by over $1 million through contract review and sponsor follow-up.</dd>
+          </div>
+          <div>
+            <dt>Education</dt>
+            <dd>Master of Professional Accounting, Business Analysis &amp; Reporting, Eastern Washington University</dd>
+          </div>
+          <div>
+            <dt>Systems</dt>
+            <dd>OnCore CTMS, PeopleSoft, Greenphire, PayTrac, Excel</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       INTERACTIVE SCRIPTS (theme, spending slider, practice cases)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. Light / Dark Theme Toggle
+         -------------------------------------------------------------------- */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let currentTheme = prefersDark ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('chukwu-theme');
+        if (saved === 'light' || saved === 'dark') currentTheme = saved;
+      } catch (e) {
+        // Ignore storage restrictions in sandboxed environments
+      }
+      applyTheme(currentTheme);
+
+      themeBtn.addEventListener('click', function () {
+        currentTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(currentTheme);
+        try {
+          localStorage.setItem('chukwu-theme', currentTheme);
+        } catch (e) {}
+      });
+
+      /* --------------------------------------------------------------------
+         2. Accounting Analysis — 12-Month Runway Slider
+         -------------------------------------------------------------------- */
+      const $ = function (id) { return document.getElementById(id); };
+      const usd = function (n) { return '$' + n.toLocaleString('en-US'); };
+      const remainingBudget = 48000;
+
+      function drawRunway() {
+        const rate = +$('rate').value;
+        const monthsCovered = remainingBudget / rate;
+        const fullMonths = Math.floor(monthsCovered + 1e-9);
+        const shortfall = rate * 6 - remainingBudget;
+
+        $('rv').textContent = usd(rate);
+
+        $('months').innerHTML = Array.from({ length: 12 }, function (_, i) {
+          if (i < 6) {
+            return '<span class="s">' + (i + 1) + '</span>';
+          }
+          const pct = Math.max(0, Math.min(1, monthsCovered - (i - 6))) * 100;
+          return '<span style="background:linear-gradient(to right, var(--mint) ' + pct + '%, transparent ' + pct + '%)">' + (i + 1) + '</span>';
+        }).join('');
+
+        if (shortfall > 0) {
+          const isExact = Math.abs(fullMonths - monthsCovered) < 1e-6;
+          $('ans').textContent = 'Lasts ' + (isExact ? fullMonths : 'about ' + monthsCovered.toFixed(1)) + ' more months';
+          const paceText = rate === 12000 ? 'At today’s pace' : 'At this pace';
+          const whenText = isExact ? 'after month ' + (6 + fullMonths) : 'during month ' + (7 + fullMonths);
+          $('why').textContent = paceText + ' the money runs out ' + whenText + ', ending ' + usd(shortfall) + ' short. Spending must drop to $8,000/month to reach month 12.';
+        } else if (shortfall === 0) {
+          $('ans').textContent = 'Lasts to month 12';
+          $('why').textContent = 'This is the maximum the project can spend each month and still finish. It leaves no cushion for surprises.';
+        } else {
+          $('ans').textContent = 'Lasts to month 12';
+          $('why').textContent = 'The project finishes with ' + usd(-shortfall) + ' to spare. The next question is whether the planned work can still be delivered at this level.';
+        }
+      }
+
+      $('rate').addEventListener('input', drawRunway);
+      drawRunway();
+
+
+      /* --------------------------------------------------------------------
+         3. Practice Cases
+         -------------------------------------------------------------------- */
+      const lines = [
+        ['earned', 'Total earned', 7500, 'Six visits at $1,000, plus the closeout fee.'],
+        ['billed', 'Total invoiced', 5000, 'Use the invoice register.'],
+        ['cash', 'Cash received', 4000, 'Use the amount applied to INV-104.'],
+        ['open', 'Still open on the invoice', 1000, 'Invoiced less cash received.'],
+        ['unbilled', 'Earned but never billed', 2500, 'Earned less invoiced.']
+      ];
+      $('nums').innerHTML = lines.map(function (l) {
+        return '<label for="n-' + l[0] + '"><span>' + l[1] + ' ($)</span><input id="n-' + l[0] + '" inputmode="decimal" autocomplete="off"><em id="h-' + l[0] + '"></em></label>';
+      }).join('');
+      $('recon').addEventListener('submit', function (e) {
+        e.preventDefault();
+        let right = 0;
+        lines.forEach(function (l) {
+          const v = $('n-' + l[0]).value.replace(/[$,\s]/g, '');
+          const ok = v !== '' && Number(v) === l[2];
+          right += ok;
+          $('h-' + l[0]).textContent = ok ? 'Correct' : 'Not yet. ' + l[3];
+        });
+        $('recon-fb').textContent = right === 5 ? 'All five are right. The $1,000 and the $2,500 are separate problems: one needs follow-up, the other needs an invoice.' : right + ' of 5 are right.';
+      });
+
+      document.querySelectorAll('.pickone').forEach(function (f) {
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const c = f.querySelector(':checked');
+          f.querySelector('.fb').textContent = !c ? 'Choose an answer first.' : c.value === f.dataset.a ? f.dataset.ok : f.dataset.no;
+        });
+      });
+
+      $('bank').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const c = Array.from(this.querySelectorAll(':checked'), function (i) { return i.value; }).join();
+        $('bank-fb').textContent = !c ? 'Choose at least one item first.' : c === 'fee' ? 'Right. Record the $40 fee. The deposit and the check only need time to reach the bank.' : 'Not yet. Which item is missing from the ledger itself, and not just from the bank?';
+      });
+
+      const steps = Array.from(document.querySelectorAll('[data-step]'));
+      let step = 0;
+      function showStep(i, focus) {
+        step = Math.max(0, Math.min(steps.length - 1, i));
+        steps.forEach(function (el, n) { el.hidden = n !== step; });
+        $('dots').innerHTML = steps.map(function (_, n) { return '<i class="' + (n <= step ? 'on' : '') + '"></i>'; }).join('');
+        $('step-count').textContent = 'Step ' + (step + 1) + ' of ' + steps.length;
+        $('back').disabled = step === 0;
+        $('next').disabled = step === steps.length - 1;
+        if (focus) steps[step].querySelector('h4').focus();
+      }
+      $('back').addEventListener('click', function () { showStep(step - 1, true); });
+      $('next').addEventListener('click', function () { showStep(step + 1, true); });
+      showStep(0);
+
+    })();
+  </script>
+</body>
+</html>
