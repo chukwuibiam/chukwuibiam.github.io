@@ -912,6 +912,9 @@
     .tie b { display: block; font: 700 17px/1.2 "Space Grotesk", sans-serif; }
     .tie .t2 { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line-strong); min-width: 78px; }
     .tie .t3 { background: var(--mint); color: var(--mint-ink); }
+    .recon-row .num, .recon-total .num { flex: none; }
+    .bridge { font-size: 15px; color: var(--soft); }
+    .anchor { display: block; margin-bottom: 6px; color: var(--ink); }
     .scen { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
     .scen .btn { min-height: 44px; }
     .scen [aria-pressed=true] { border-color: var(--line-strong); background: var(--mint); color: var(--mint-ink); }
@@ -1167,6 +1170,7 @@
               </div>
             </div>
 
+            <p class="bridge">Cash and profit are separate checks. Cash now ties at $18,000. The clinic’s draft income statement shows a January profit of $6,350, before the bank fee, unpaid wages and January’s share of insurance.</p>
             <table class="fin-table">
               <caption>Profit after adjustments</caption>
               <tbody>
@@ -1228,7 +1232,7 @@
               <span>Example: a 12-month, $120,000 project</span>
               <span class="anon-tag">Simulated</span>
             </div>
-            <p style="font-size: 15px; color: var(--soft); margin-bottom: 10px;">$48,000 is left for the last six months. Move the slider to see how long it lasts.</p>
+            <p style="font-size: 15px; color: var(--soft); margin-bottom: 10px;"><b class="anchor">$120,000 budget &minus; $72,000 spent in months 1 to 6 = $48,000 left</b>Move the slider, or pick a scenario, to see how long it lasts.</p>
 
             <div id="months" aria-hidden="true"></div>
 
